@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>fur</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 80%;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    name="twitter:card"
+    content="summary_large_image"
+  />
+  <meta
+     property="og:title"
+     content="fur manual"
+  />
+  <meta
+   property="og:description"
+   content="The Fallback User Repository 'fur' command manual."
+  />
+  <meta
+    property="og:url"
+    content="https://fur.man.humaninstrumentalityproject.org/fur.html"
+  />
+  <meta
+    property="og:author"
+    content="Pellegrino Prevete"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">fur</h1>
+</header>
+<h1 data-align="center" id="fur">fur</h1>
+<p><a href="#Name">Name</a><br />
+<a href="#Synopsis">Synopsis</a><br />
+<a href="#Description">Description</a><br />
+<a href="#Repo%20structures">Repo structures</a><br />
+<a href="#Options">Options</a><br />
+<a href="#Platform%20options">Platform options</a><br />
+<a href="#Package%20manager%20options">Package manager options</a><br />
+<a href="#Mirror%20options">Mirror options</a><br />
+<a href="#Application%20options">Application options</a><br />
+<a href="#Bugs">Bugs</a><br />
+<a href="#Copyright">Copyright</a><br />
+<a href="#See%20also">See also</a><br />
+</p>
+<hr />
+<h2 id="name">Name <span id="Name"></span></h2>
+<p>fur - Fallback User Repository</p>
+<h2 id="synopsis">Synopsis <span id="Synopsis"></span></h2>
+<p><strong>fur</strong> <em>[options] [packages]</em></p>
+<h2 id="description">Description <span id="Description"></span></h2>
+<p>The <strong>fur</strong>, acronym for <em>Fallback User
+Repository</em>, is an helper program for the uncensorable, unstoppable
+Ur user repository and application store which retrieves and installs
+binary packages from censorable sources, like Github and Gitlab.</p>
+<p>Of course the name <em>fur</em> carries other meanings as well, given
+the Ur is the DogeOS application store.</p>
+<p>I suppose nobody should explain how a fur relates to a Doge, no?</p>
+<h2 id="repo-structures">Repo structures <span
+id="Repo structures"></span></h2>
+<p>The <strong>fur</strong> program supports retrieving binary packages
+from Github and Gitlab using two different structures.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="2%"><p>•</p></td>
+<td width="1%"></td>
+<td width="91%"><p>The <em>tree</em> structure foresees the target
+namespace providing a single Git repository (by default the public one
+is named <em>fur</em>, see the <em>-l</em> option below).</p></td>
+</tr>
+</tbody>
+</table>
+<p>The only exception to the above rule is the <em>main</em> branch,
+which contains the :command`fur` program source code.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="2%"><p>•</p></td>
+<td width="1%"></td>
+<td width="91%"><p>The <em>ci</em> structure foresees having made
+available in the universal recipe repository the build platform
+(currently <em>github</em> or <em>gitlab</em>) continuous integration
+files for one of the supported platforms.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Packages are provided for desktop and mobile Life and DogeOS
+bases.</p>
+<p>If you want to propose a package for inclusion in The Martian
+Company's Fallback User Repository a request can be opened in the issues
+section of the public Fallback User repository Github mirror at the link
+reported below using the tag '[Package request]'.</p>
+<p>For more information about using the Fallback User Repository refer
+to the documentation.</p>
+<h2 id="options">Options <span id="Options"></span></h2>
+<p><strong>-w </strong><em>repo-dir</em></p>
+<p>Directory containing the fur tree. To be set when download only is
+true, otherwise is temporary.</p>
+<p><strong>-K </strong><em>sig-dir</em></p>
+<p>Signatures directory.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="3%"><p><strong>-d</strong></p></td>
+<td width="6%"></td>
+<td width="33%"><p>Download only (noinstall).</p></td>
+<td width="52%"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>-o </strong><em>output-dir</em></p>
+<p>Output directory for the packages.</p>
+<p><strong>-D </strong><em>&lt;y/n&gt;</em></p>
+<p>Whether to skip dependencies check.</p>
+<p><strong>-R </strong><em>&lt;y/n&gt;</em></p>
+<p>Resolve missing dependencies.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="3%"><p><strong>-T</strong></p></td>
+<td width="6%"></td>
+<td width="50%"><p>Clean cache at the end of the operation.</p></td>
+<td width="35%"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="platform-options">Platform options <span
+id="Platform options"></span></h2>
+<p><strong>-p </strong><em>package-manager</em></p>
+<p>Package manager. It can have any compatible value. Tested with:</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="13%"><p>inteppacman</p></td>
+<td width="69%"></td>
+</tr>
+</tbody>
+</table>
+<p>Default Ur package manager, extra to pacman has support for managing
+native Android applications packages same as pacman packages. For more
+information on how to package native Android applications on the Ur,
+consult Ur documentation.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="7%"><p>pacman</p></td>
+<td width="75%"></td>
+</tr>
+</tbody>
+</table>
+<p>Default fallback package manager.</p>
+<p><strong>-P </strong><em>platform</em></p>
+<p>DogeOS base platform for which to retrieve packages, can be:</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="10%"><p>android</p></td>
+<td width="72%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="10%"><p>gnu</p></td>
+<td width="72%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="10%"><p>windows.</p></td>
+<td width="72%"></td>
+</tr>
+</tbody>
+</table>
+<p>For more informations about base platforms consult DogeOS
+documentation.</p>
+<p><strong>-A </strong><em>architecture</em></p>
+<p>Architecture for which to retrieve packages. It can be</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="8%"><p>aarch64</p></td>
+<td width="74%"></td>
+</tr>
+</tbody>
+</table>
+<p>For packages including ARM64 (ARMv8) processors compatible
+binaries.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="3%"><p>any</p></td>
+<td width="79%"></td>
+</tr>
+</tbody>
+</table>
+<p>For packages which do not include any architecture-specific
+binary.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="3%"><p>arm</p></td>
+<td width="79%"></td>
+</tr>
+</tbody>
+</table>
+<p>Normally this architecture code is used to refer to ARMv5
+architecture but Termux environment on ARMv7 processors refer to
+themselves as such.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="7%"><p>x86_64</p></td>
+<td width="75%"></td>
+</tr>
+</tbody>
+</table>
+<p>The architecture used on most personal computers.</p>
+<p>For more informations about adding support for a new architecture
+consult Reallymakepkg documentation.</p>
+<h2 id="package-manager-options">Package manager options <span
+id="Package manager options"></span></h2>
+<p><strong>-k </strong><em>profile</em></p>
+<p>One of a set of pre-configured 'pacman.conf's included with the fur.
+It can be:</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="7%"><p>system</p></td>
+<td width="75%"></td>
+</tr>
+</tbody>
+</table>
+<p>It uses the system package manager configuration file.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="10%"><p>emptyman</p></td>
+<td width="72%"></td>
+</tr>
+</tbody>
+</table>
+<p>A configuration file for installing a package and all of its
+dependencies from the command line directly; useful when pacman is not
+the system package manager.</p>
+<p><strong>-C </strong><em>config-file-path</em></p>
+<p>Set a configuration file for the fur underlying's package manager
+through the 'fur' program rather than as an option for the package
+manager program.</p>
+<h2 id="mirror-options">Mirror options <span
+id="Mirror options"></span></h2>
+<p><strong>-l </strong><em>repo-name</em></p>
+<p>Repository name of the mirror. Default value is 'fur'.</p>
+<p><strong>-n </strong><em>namespace</em></p>
+<p>Repository namespace for the mirror. Default value is
+'themartiancompany'.</p>
+<p><strong>-m </strong><em>mirror</em></p>
+<p>Fur mirror. It can be:</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="7%"><p>github</p></td>
+<td width="75%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="7%"><p>gitlab</p></td>
+<td width="75%"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>-t </strong><em>mirror-type</em></p>
+<p>It can be:</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="5%"><p>tree</p></td>
+<td width="77%"></td>
+</tr>
+</tbody>
+</table>
+<p>A git repository branch named same as the package with a certain
+directory structure.</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="2%"><p>ci</p></td>
+<td width="80%"></td>
+</tr>
+</tbody>
+</table>
+<p>Downloads package files from Github or Gitlab Ur mirrors using the
+'gur' program.</p>
+<p><strong>-L </strong><em>git-protocol</em></p>
+<p>Which protocol to use when obtaining files with Git. Relevant when
+mirror type is set to 'tree'. It can be</p>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="5%"><p>http</p></td>
+<td width="77%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
+<td width="15%"></td>
+<td width="1%"><p>•</p></td>
+<td width="2%"></td>
+<td width="5%"><p>ssh</p></td>
+<td width="77%"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="application-options">Application options <span
+id="Application options"></span></h2>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="3%"><p><strong>-h</strong></p></td>
+<td width="6%"></td>
+<td width="26%"><p>Display help.</p></td>
+<td width="59%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="3%"><p><strong>-c</strong></p></td>
+<td width="6%"></td>
+<td width="26%"><p>Enable color output</p></td>
+<td width="59%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
+<td width="6%"></td>
+<td width="3%"><p><strong>-v</strong></p></td>
+<td width="6%"></td>
+<td width="26%"><p>Enable verbose output</p></td>
+<td width="59%"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="bugs">Bugs <span id="Bugs"></span></h2>
+<p>&lt;https://github.com/themartiancompany/fur/-/issues&gt;</p>
+<h2 id="copyright">Copyright <span id="Copyright"></span></h2>
+<p>Copyright Pellegrino Prevete. AGPL-3.0.</p>
+<h2 id="see-also">See also <span id="See also"></span></h2>
+<p><strong>ur</strong></p>
+<p>Ur user repository and application store reference client.</p>
+<p><strong>gur</strong></p>
+<p>Git* User Repository mirror management program. Used by
+<strong>fur</strong> to interact with Github and Gitlab.</p>
+<p><strong>lur</strong></p>
+<p>Local User Repository, triggers when no fallback binary package is
+available.</p>
+<hr />
+</body>
+</html>
